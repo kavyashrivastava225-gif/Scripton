@@ -5,7 +5,7 @@ Scripton turns public YouTube videos and Instagram Reels into timestamped transc
 ## Features
 
 - YouTube caption extraction for available manual and auto-generated captions
-- Public Instagram Reel transcription with a local faster-whisper model
+- Optional local Instagram Reel transcription with a faster-whisper speech model
 - Timestamped, selectable transcript text
 - Copy transcript, copy without timestamps, and download as TXT
 - Responsive interface based on the supplied Scripton design
@@ -14,7 +14,7 @@ Scripton turns public YouTube videos and Instagram Reels into timestamped transc
 
 ## How it works
 
-The browser sends the video URL to the FastAPI app server. For YouTube, the server retrieves available captions. For an accessible public Instagram Reel, it downloads the media to a temporary directory and transcribes the audio locally with faster-whisper. The server returns the transcript to the browser. Temporary Reel media is deleted when processing ends. The application does not save transcripts to a database or retain a history.
+The browser sends the video URL to the FastAPI app server. For YouTube, the server retrieves available captions. For an accessible public Instagram Reel on a locally hosted app with the optional speech model installed, it downloads the media to a temporary directory and transcribes the audio locally with faster-whisper. The server returns the transcript to the browser. Temporary Reel media is deleted when processing ends. The application does not save transcripts to a database or retain a history.
 
 The hosting provider may still process basic connection and service logs. Public video platforms can block automated access, so a link that is public in a browser is not guaranteed to be downloadable by the server.
 
@@ -22,7 +22,7 @@ The hosting provider may still process basic connection and service logs. Public
 
 YouTube videos, Shorts, and `youtu.be` links are supported when captions are available. This version does not run speech recognition for YouTube videos without captions.
 
-Instagram support is for public Reel links. Private, restricted, or inaccessible Reels return an error. Reel processing is limited to 20 minutes and 100 MB, and the server handles one Instagram transcription at a time. The first Instagram request downloads the faster-whisper `base` model, about 150 MB, and runs it on the CPU. No paid transcription API or FFmpeg installation is required.
+Instagram speech transcription is disabled on the Vercel hosted MVP because the model exceeds Vercel function size limits. To run Instagram transcription locally, install FFmpeg and run `pip install -r requirements-local.txt` after installing `requirements.txt`. Public Reels only are supported; private, restricted, or inaccessible Reels return an error. Reel processing is limited to 20 minutes and 100 MB, and the server handles one Instagram transcription at a time. The first Instagram request downloads the faster-whisper `base` model, about 150 MB, and runs it on the CPU.
 
 ## Run locally on Windows
 
@@ -36,11 +36,11 @@ pip install -r requirements.txt
 python -m uvicorn main:app --reload
 ```
 
-Open http://127.0.0.1:8000. YouTube captions are retrieved when a request is made. The Instagram speech model is downloaded the first time an Instagram Reel is transcribed. On Vercel it runs on the app server, not in the visitor browser. Vercel deployments use Python 3.12. The page and static assets are served by FastAPI and the Vercel CDN.
+Open http://127.0.0.1:8000. YouTube captions are retrieved when a request is made. For local Instagram Reel transcription, also install FFmpeg and run `pip install -r requirements-local.txt`. The speech model downloads on the first Instagram request. The hosted Vercel MVP supports YouTube captions; Instagram speech transcription needs a larger host and is disabled there. Vercel deployments use Python 3.12. The page and static assets are served by FastAPI and the Vercel CDN.
 
 ## Deploy to Vercel
 
-Import the public Scripton repository with its root directory set to the repository root. Vercel detects the FastAPI app in `main.py`, installs `requirements.txt`, and uses Python 3.12 from `.python-version`. No environment variables or build command are required. Static browser files live under `public/assets` and are mounted at `/assets`.
+Import the public Scripton repository with its root directory set to the repository root. Vercel detects the FastAPI app in `main.py`, installs the lightweight `requirements.txt`, and uses Python 3.12 from `.python-version`. Instagram speech model dependencies are intentionally kept out of Vercel because they exceed its function size limit. No environment variables or build command are required. Static browser files live under `public/assets` and are mounted at `/assets`.
 
 ## Other Python hosts
 
@@ -65,3 +65,4 @@ The host needs outbound internet access, enough memory and disk for the local sp
 ## License
 
 No license has been added yet. Ask the project owner before reusing or redistributing this code.
+

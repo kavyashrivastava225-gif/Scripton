@@ -61,7 +61,7 @@ def video_metadata(url: str, fallback: str):
 
 def _run_instagram_transcription(url: str):
     if WhisperModel is None:
-        raise HTTPException(503, "Instagram transcription needs the optional local speech model. Install faster-whisper and FFmpeg; see the README.")
+        raise HTTPException(503, "Instagram speech transcription is not enabled on the hosted Vercel MVP. YouTube transcripts are available now. For Instagram, run the app locally with requirements-local.txt and FFmpeg.")
     try:
         import yt_dlp
     except ImportError as exc:
@@ -147,3 +147,4 @@ def transcript(request: TranscriptRequest):
         raise
     except Exception as exc:
         raise HTTPException(422, "Captions could not be retrieved. This video may be private, restricted, or have captions disabled.") from exc
+
