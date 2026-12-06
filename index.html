@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#d9edff" />
+  <meta name="description" content="Turn public YouTube videos and Instagram Reels into readable transcripts." />
+  <title>Scripton — Words, extracted.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="stylesheet" href="/assets/reference.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group"><a class="brand" href="#" aria-label="Scripton home">scripton<span>.</span></a><span class="badge">FREE TOOL</span></div>
+    <div class="header-actions"><button class="icon-button about" aria-label="About Scripton" title="Public videos only. No account needed.">i</button><button id="theme-button" class="icon-button theme-button" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button></div>
+  </header>
+  <main>
+    <section class="hero"><span class="eyebrow">01 / VIDEO TRANSCRIPTION</span><h1>Words, extracted.</h1><p>Turn videos into complete transcripts. No unnecessary steps.</p></section>
+    <section class="glass workspace" aria-label="Video transcription">
+      <div class="platforms" role="tablist" aria-label="Platform"><button class="platform active" data-platform="youtube" role="tab" aria-selected="true"><span class="youtube-logo">▶</span> YouTube</button><button class="platform" data-platform="instagram" role="tab" aria-selected="false"><span class="instagram-logo">◎</span> Instagram</button></div>
+      <form id="extract-form"><div class="entry-row"><label class="url-box"><svg class="link-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m10.5 13.5 3-3m-5.1 5.1-1.1 1.1a3.4 3.4 0 0 1-4.8-4.8l4-4a3.4 3.4 0 0 1 4.8 0m2.2 2.2 1.1-1.1a3.4 3.4 0 0 1 4.8 4.8l-4 4a3.4 3.4 0 0 1-4.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><input id="video-url" type="url" placeholder="Paste your video link here..." autocomplete="url" required /><button type="button" id="clear-url" class="clear" aria-label="Clear link">×</button></label><button class="extract" id="extract-button" type="submit">Extract transcript <span>→</span></button></div></form>
+      <div class="support-row"><span><b class="bolt">ϟ</b> No login. No account. Just paste and extract.</span><span id="support-hint"><b>▣</b> Supports long videos (20 min, 1 hour+)</span></div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="result" class="result" aria-label="Transcript" hidden>
+        <div class="result-inner">
+          <div class="result-head">
+            <img id="video-thumb" class="video-thumb" alt="Video thumbnail" hidden />
+            <div id="video-fallback" class="video-fallback" aria-hidden="true">▶</div>
+            <div class="video-meta"><h2 id="video-title">Transcript</h2><p><span id="platform-icon" class="youtube-logo">▶</span><span id="platform-label">YouTube</span><span class="dot">·</span><span id="duration" hidden></span><span id="word-count">0 words</span></p></div>
+            <div class="actions"><button id="copy-button" class="soft-button"><span class="copy-icon">▢</span> Copy</button><button id="download-button" class="soft-button"><span class="download-icon">↓</span> Download TXT</button><button id="more-button" class="soft-icon" aria-label="More transcript options">•••</button><div id="more-menu" class="more-menu" hidden><button id="copy-plain-button">Copy without timestamps</button></div></div>
+          </div>
+          <div id="transcript" class="transcript" tabindex="0"></div>
+        </div>
+        <button id="another-button" class="another">＋ &nbsp;Extract another video</button>
+      </section>
+    </section>
+  </main>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
