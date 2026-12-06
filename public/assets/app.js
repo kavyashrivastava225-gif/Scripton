@@ -12,7 +12,7 @@ document.querySelectorAll('.platform').forEach(button=>button.addEventListener('
   document.querySelectorAll('.platform').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});
   const instagram=platform==='instagram';
   urlInput.placeholder=instagram?'Paste a public Instagram Reel link here...':'Paste your video link here...';
-  document.querySelector('#support-hint').innerHTML=instagram?'<b>▣</b> Public Reels · transcribed on this device':'<b>▣</b> Supports long videos (20 min, 1 hour+)';
+  document.querySelector('#support-hint').innerHTML=instagram?'<b>▣</b> Public Reels · speech recognition':'<b>▣</b> Supports long videos (20 min, 1 hour+)';
 }));
 
 document.querySelector('#clear-url').addEventListener('click',()=>{urlInput.value='';urlInput.focus()});
@@ -38,7 +38,7 @@ function renderTranscript(data){
 
 form.addEventListener('submit',async event=>{
   event.preventDefault();result.hidden=true;notice.hidden=false;notice.className='notice loading';
-  notice.textContent=platform==='instagram'?'Preparing the public Reel for local speech recognition…':'Checking the video and looking for captions…';
+  notice.textContent=platform==='instagram'?'Preparing the public Reel for speech recognition…':'Checking the video and looking for captions…';
   extractButton.disabled=true;extractButton.innerHTML='Extracting…';
   try{
     const response=await fetch('/api/transcript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:urlInput.value.trim()})});

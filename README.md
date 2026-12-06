@@ -14,7 +14,7 @@ Scripton turns public YouTube videos and Instagram Reels into timestamped transc
 
 ## How it works
 
-The browser sends the video URL to the FastAPI server. For YouTube, the server retrieves available captions. For an accessible public Instagram Reel, it downloads the media to a temporary directory and transcribes the audio locally with faster-whisper. The server returns the transcript to the browser. Temporary Reel media is deleted when processing ends. The application does not save transcripts to a database or retain a history.
+The browser sends the video URL to the FastAPI app server. For YouTube, the server retrieves available captions. For an accessible public Instagram Reel, it downloads the media to a temporary directory and transcribes the audio locally with faster-whisper. The server returns the transcript to the browser. Temporary Reel media is deleted when processing ends. The application does not save transcripts to a database or retain a history.
 
 The hosting provider may still process basic connection and service logs. Public video platforms can block automated access, so a link that is public in a browser is not guaranteed to be downloadable by the server.
 
@@ -33,17 +33,21 @@ cd "D:\personal projects\Scripton"
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m uvicorn server:app --reload
+python -m uvicorn main:app --reload
 ```
 
-Open http://127.0.0.1:8000. YouTube captions are retrieved when a request is made. The Instagram speech model is downloaded the first time an Instagram Reel is transcribed.
+Open http://127.0.0.1:8000. YouTube captions are retrieved when a request is made. The Instagram speech model is downloaded the first time an Instagram Reel is transcribed. On Vercel it runs on the app server, not in the visitor browser. Vercel deployments use Python 3.12. The page and static assets are served by FastAPI and the Vercel CDN.
 
-## Deploy
+## Deploy to Vercel
+
+Import the public Scripton repository with its root directory set to the repository root. Vercel detects the FastAPI app in `main.py`, installs `requirements.txt`, and uses Python 3.12 from `.python-version`. No environment variables or build command are required. Static browser files live under `public/assets` and are mounted at `/assets`.
+
+## Other Python hosts
 
 This is a small, single-process FastAPI application. A Python web host can install dependencies with `pip install -r requirements.txt` and start the service with:
 
 ```text
-uvicorn server:app --host 0.0.0.0 --port $PORT
+uvicorn main:app --host 0.0.0.0 --port $PORT
 ```
 
 The host needs outbound internet access, enough memory and disk for the local speech model, and permission to retrieve public video media. Free hosts may sleep when idle, have limited CPU and bandwidth, or restrict media downloads. Test both platform paths on the chosen host before sharing it widely.
@@ -51,11 +55,11 @@ The host needs outbound internet access, enough memory and disk for the local sp
 ## Project files
 
 - `index.html` contains the page structure
-- `styles.css` and `reference.css` contain the responsive visual design
-- `app.js` handles platform selection, extraction requests, transcript display, copy, and download
-- `server.py` serves the page and handles transcript extraction
+- `public/assets/styles.css` and `public/assets/reference.css` contain the responsive visual design
+- `public/assets/app.js` handles platform selection, extraction requests, transcript display, copy, and download
+- `backend.py` serves the page and handles transcript extraction. It exposes only browser assets under `/assets`.
 - `requirements.txt` lists the Python dependencies
-- `background.jpg` is the supplied gradient background
+- `public/assets/background.jpg` is the supplied gradient background
 - `.env.example` documents that no API keys are needed
 
 ## License

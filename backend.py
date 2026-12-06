@@ -19,8 +19,9 @@ except ImportError:
     WhisperModel = None
 
 ROOT = Path(__file__).parent
+ASSETS = ROOT / "public" / "assets"
 app = FastAPI(title="Scripton MVP")
-app.mount("/assets", StaticFiles(directory=ROOT), name="assets")
+app.mount("/assets", StaticFiles(directory=ASSETS), name="assets")
 _whisper_model = None
 _model_lock = Lock()
 _instagram_lock = Lock()
